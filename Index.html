@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .creator {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #2c3e50;
+            font-size: 1rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: #34495e;
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .score {
+            text-align: center;
+            flex: 1;
+        }
+
+        .score h2 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .choice {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 5px solid transparent;
+        }
+
+        .choice:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .choice.selected {
+            border-color: #3498db;
+        }
+
+        .choice i {
+            font-size: 60px;
+            color: #2c3e50;
+        }
+
+        .rock i {
+            color: #7f8c8d;
+        }
+
+        .paper i {
+            color: #3498db;
+        }
+
+        .scissors i {
+            color: #e74c3c;
+        }
+
+        .game-result {
+            margin: 30px 0;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .round-result {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #play-again {
+            background: #2ecc71;
+            color: white;
+        }
+
+        #reset-score {
+            background: #e74c3c;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .game-rules {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .game-rules h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .game-rules ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+
+        .game-rules li {
+            margin-bottom: 8px;
+            color: #7f8c8d;
+        }
+
+        .game-rules li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        @media (max-width: 600px) {
+            .choices {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .choice {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .choice i {
+                font-size: 50px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-board {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .creator {
+                position: static;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="creator">Created by Rohit Kumar</div>
+        
+        <h1>Rock Paper Scissors</h1>
+        <p class="subtitle">Choose your weapon and challenge the computer!</p>
+        
+        <div class="score-board">
+            <div class="score">
+                <h2>Player</h2>
+                <div class="score-value" id="player-score">0</div>
+            </div>
+            <div class="vs">VS</div>
+            <div class="score">
+                <h2>Computer</h2>
+                <div class="score-value" id="computer-score">0</div>
+            </div>
+        </div>
+        
+        <div class="choices">
+            <div class="choice rock" data-choice="rock">
+                <i class="fas fa-hand-rock"></i>
+            </div>
+            <div class="choice paper" data-choice="paper">
+                <i class="fas fa-hand-paper"></i>
+            </div>
+            <div class="choice scissors" data-choice="scissors">
+                <i class="fas fa-hand-scissors"></i>
+            </div>
+        </div>
+        
+        <div class="game-result">
+            <div class="result-text" id="result-text">Make your move!</div>
+            <div class="round-result" id="round-result">First to 5 wins the game!</div>
+        </div>
+        
+        <div class="buttons">
+            <button id="play-again">Play Again</button>
+            <button id="reset-score">Reset Score</button>
+        </div>
+        
+        <div class="game-rules">
+            <h3>Game Rules:</h3>
+            <ul>
+                <li>Rock crushes Scissors</li>
+                <li>Scissors cuts Paper</li>
+                <li>Paper covers Rock</li>
+                <li>First player to reach 5 points wins the game</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Game elements
+            const choices = document.querySelectorAll('.choice');
+            const playerScoreElem = document.getElementById('player-score');
+            const computerScoreElem = document.getElementById('computer-score');
+            const resultText = document.getElementById('result-text');
+            const roundResult = document.getElementById('round-result');
+            const playAgainBtn = document.getElementById('play-again');
+            const resetScoreBtn = document.getElementById('reset-score');
+            
+            // Game state
+            let playerScore = 0;
+            let computerScore = 0;
+            let gameOver = false;
+            
+            // Computer choice function
+            function getComputerChoice() {
+                const choices = ['rock', 'paper', 'scissors'];
+                const randomIndex = Math.floor(Math.random() * 3);
+                return choices[randomIndex];
+            }
+            
+            // Determine winner
+            function determineWinner(playerChoice, computerChoice) {
+                if (playerChoice === computerChoice) {
+                    return 'draw';
+                }
+                
+                if (
+                    (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                    (playerChoice === 'paper' && computerChoice === 'rock') ||
+                    (playerChoice === 'scissors' && computerChoice === 'paper')
+                ) {
+                    return 'player';
+                } else {
+                    return 'computer';
+                }
+            }
+            
+            // Update score and display result
+            function updateGame(playerChoice, computerChoice, winner) {
+                // Remove previous selections
+                choices.forEach(choice => choice.classList.remove('selected'));
+                
+                // Highlight player's choice
+                document.querySelector(`.choice[data-choice="${playerChoice}"]`).classList.add('selected');
+                
+                if (winner === 'player') {
+                    playerScore++;
+                    resultText.textContent = 'You Win!';
+                    resultText.style.color = '#2ecc71';
+                    roundResult.textContent = `${capitalizeFirstLetter(playerChoice)} beats ${capitalizeFirstLetter(computerChoice)}`;
+                } else if (winner === 'computer') {
+                    computerScore++;
+                    resultText.textContent = 'Computer Wins!';
+                    resultText.style.color = '#e74c3c';
+                    roundResult.textContent = `${capitalizeFirstLetter(computerChoice)} beats ${capitalizeFirstLetter(playerChoice)}`;
+                } else {
+                    resultText.textContent = "It's a Draw!";
+                    resultText.style.color = '#f39c12';
+                    roundResult.textContent = `Both chose ${capitalizeFirstLetter(playerChoice)}`;
+                }
+                
+                // Update score display
+                playerScoreElem.textContent = playerScore;
+                computerScoreElem.textContent = computerScore;
+                
+                // Check for game over
+                if (playerScore === 5 || computerScore === 5) {
+                    gameOver = true;
+                    if (playerScore === 5) {
+                        resultText.textContent = 'Congratulations! You won the game!';
+                        roundResult.textContent = 'You reached 5 points first. Well done!';
+                    } else {
+                        resultText.textContent = 'Game Over! Computer won the game!';
+                        roundResult.textContent = 'Computer reached 5 points first. Better luck next time!';
+                    }
+                }
+            }
+            
+            // Capitalize first letter
+            function capitalizeFirstLetter(string) {
+                return string.charAt(0).toUpperCase() + string.slice(1);
+            }
+            
+            // Event listeners for player choices
+            choices.forEach(choice => {
+                choice.addEventListener('click', () => {
+                    if (gameOver) return;
+                    
+                    const playerChoice = choice.getAttribute('data-choice');
+                    const computerChoice = getComputerChoice();
+                    const winner = determineWinner(playerChoice, computerChoice);
+                    
+                    updateGame(playerChoice, computerChoice, winner);
+                });
+            });
+            
+            // Play again button
+            playAgainBtn.addEventListener('click', () => {
+                if (!gameOver) return;
+                
+                // Reset game state
+                playerScore = 0;
+                computerScore = 0;
+                gameOver = false;
+                
+                // Reset UI
+                playerScoreElem.textContent = '0';
+                computerScoreElem.textContent = '0';
+                resultText.textContent = 'Make your move!';
+                resultText.style.color = '#2c3e50';
+                roundResult.textContent = 'First to 5 wins the game!';
+                
+                // Remove selections
+                choices.forEach(choice => choice.classList.remove('selected'));
+            });
+            
+            // Reset score button
+            resetScoreBtn.addEventListener('click', () => {
+                // Reset game state
+                playerScore = 0;
+                computerScore = 0;
+                gameOver = false;
+                
+                // Reset UI
+                playerScoreElem.textContent = '0';
+                computerScoreElem.textContent = '0';
+                resultText.textContent = 'Make your move!';
+                resultText.style.color = '#2c3e50';
+                roundResult.textContent = 'First to 5 wins the game!';
+                
+                // Remove selections
+                choices.forEach(choice => choice.classList.remove('selected'));
+            });
+        });
+    </script>
+</body>
+</html>
